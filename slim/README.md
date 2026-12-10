@@ -85,6 +85,5 @@ pnpm add "git+https://github.com/i1j/context-assembler-DSH.git#ca-op-slim-0.4.0&
 
 ## 来源
 
-- 需求：`REQ-20261210-03`
-- 决策：`DEC-0003`（以 `slim/` 子目录并入本仓库）
-- 源目录：`C:\Users\86177\dsh-workspace\ca-op-slim`（0.3.x，62 个 `lib/*.js`）
+- 由 `ca-op-slim` 0.3.x（62 个 `lib/*.js`）迁移而来；版本线（0.4.x）独立于仓库根包 `context-assembler-dsh`（0.99.x）。
+- 上游需求与决策记录在维护者内部工作区，不在本仓库内。
