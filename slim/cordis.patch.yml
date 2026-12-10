@@ -1,0 +1,17 @@
+# ca-op-slim 0.4.0 bundle patch — deterministic L1 only.
+#
+# This row is intentionally minimal: no L2, no OV sync/recall, no reality
+# injection, and no local-4B/network calls. `summaryMode: deterministic`
+# makes L1 operation summaries pure code; every other network-capable
+# feature keeps its package default (off).
+- insert:
+    - id: ca-op-slim
+      name: 'ca-op-slim'
+      config:
+        enabled: true
+        summaryEnabled: true
+        summaryMode: 'deterministic'
+        foldEnabled: true
+        foldDryRun: false
+        foldWatermarkTokens: 8192
+        foldOnlyPastTurns: true

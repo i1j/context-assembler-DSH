@@ -1,0 +1,84 @@
+# ca-op-slim 0.4.0
+
+`ca-op-slim`（SLIM）是 Context Assembler 的**精简端侧包**：只保留「按操作（op）块对工具输入/输出做确定性摘要，并在操作块闭合后折叠冗余工具往返」这一层（L1）。
+
+- **零本地 4B**：默认 `summaryMode: 'deterministic'`，摘要由纯代码生成，不调用 Ollama / embedding / 任何 HTTP 端点。
+- **零外部依赖**：运行期只依赖 `@deepseek-ai/schemastery`、`zod` 和宿主提供的 DSH 会话投影服务；无原生模块。
+- **bundle 化**：`package.json` 的 `dsh.bundle.patch` 指向本目录的 `cordis.patch.yml`，安装后按该 patch 插入插件行。
+
+本包位于 [context-assembler-DSH](https://github.com/i1j/context-assembler-DSH) 仓库的 `slim/` 子目录，版本线独立于仓库根的 `context-assembler-dsh`（0.99.x）。当前 `0.4.0` 只做本地仓库提交，**尚未发布 npm、尚未推送远端**。
+
+## 安装
+
+### npm（发布后）
+
+```sh
+npm install ca-op-slim
+```
+
+然后在 DSH 的插件安装入口安装 `ca-op-slim`。安装器读取包内的 `dsh.bundle.patch`，把 `cordis.patch.yml` 里的 `ca-op-slim` 行插入 profile。
+
+> 当前状态：`0.4.0` 尚未 `npm publish`；下面的安装方式在发布前都不可直接用。
+
+### GitHub 仓库（暂不支持子目录）
+
+仓库地址是 `https://github.com/i1j/context-assembler-DSH.git`，但 **`slim/` 是子目录**：
+
+```sh
+# 只会安装仓库根包 context-assembler-dsh，不会安装 slim/
+pnpm add github:i1j/context-assembler-DSH
+```
+
+DSH 安装器按包根读取 `dsh.bundle.patch`，无法从 GitHub 仓库 URL 直接定位 `slim/`。要装 SLIM，当前只有两条路：
+
+1. 把 `slim/` 发布成独立 npm 包（推荐，后续动作）；
+2. 或把 `slim/` 拆成独立 git 仓库后再按 GitHub 源安装。
+
+本次不实施以上任一路径。
+
+### 本地开发挂载
+
+把本目录放入 profile 能解析的 `node_modules/ca-op-slim`，或在开发 profile 的 patch 中直接写 `lib/index.js` 的路径。该方式只用于开发调试，不是发布安装路径。
+
+## 配置
+
+`cordis.patch.yml` 只启用确定性 L1，显式写入以下 7 个键：
+
+| 键 | 值 | 说明 |
+|---|---|---|
+| `enabled` | `true` | 插件总开关 |
+| `summaryEnabled` | `true` | 生成操作块摘要 |
+| `summaryMode` | `'deterministic'` | 纯代码摘要；`'llm'` 才会走本地 4B |
+| `foldEnabled` | `true` | 允许用摘要折叠已闭合操作块 |
+| `foldDryRun` | `false` | 真实写入 surface replace（`true` 只演练） |
+| `foldWatermarkTokens` | `8192` | 未折叠原文超过该水位才折叠；端侧取低值以便触发 |
+| `foldOnlyPastTurns` | `true` | 默认只折叠当前轮之前的块 |
+
+**未写入**任何 L2 / OV / reality / 网络键。这些功能在包内的默认值均为关闭：
+
+- `l2Enabled` / `l2DryRun` 默认 `false` / `true`；
+- `realityStartupEnabled`、`realityTopicSwitchEnabled` 默认 `false`；
+- `ovTurnSyncEnabled`、`knowledgeInjectEnabled`、`knowledgeShadowEnabled` 默认 `false`；
+- 不设置 `summaryUrl`、`summaryApi`、`realityEmbedUrl`、`ovEndpoint` 等端点。
+
+因此默认配置下不会产生任何网络请求，也不会调用本地 4B。
+
+## 端侧限制
+
+- **无本地 4B**：端侧没有 11435/11450 端点，必须保持 `summaryMode: 'deterministic'`。改成 `'llm'` 会尝试本地 HTTP，失败后虽有确定性兜底，但会引入无意义的超时与日志。
+- **`node:sqlite` 可选，且 fail-open**：`lib/sqlite-runtime.js` 惰性探测 `node:sqlite`；宿主没有该模块时返回 `null`，落库/账本/数据库相关功能自动停用（warn 一次），**L1 摘要与折叠继续工作**，不会因模块加载失败导致插件 fiber 起不来。
+- **有损折叠**：折叠后用摘要消息替换被遮蔽的工具往返；surface 记录保留来源事件序号。需要原文时按会话日志回取。
+- **无原生模块**：适用于 `jitless` 宿主；运行期只依赖纯 JS 包。
+
+## 回退
+
+1. 从 profile 的 patch 中删除 `id: ca-op-slim` 的 insert 行（或卸载 `ca-op-slim` 包）。
+2. 重启 DSH；插件不再加载，后续会话不再产生新的折叠。
+3. 若曾显式开启 `operationSummaryPersistEnabled` / `turnDbPath` / reality 等落库键，另行删除对应 `ca_topics.db`；默认配置不写外部数据库。
+4. 仓库级回退：删除 `slim/`，撤销根 `README.md` 与 `CHANGELOG.md` 的对应条目；或 `git reset --hard origin/main`（远端未受影响）。
+
+## 来源
+
+- 需求：`REQ-20261210-03`
+- 决策：`DEC-0003`（以 `slim/` 子目录并入本仓库）
+- 源目录：`C:\Users\86177\dsh-workspace\ca-op-slim`（0.3.x，62 个 `lib/*.js`）

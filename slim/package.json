@@ -1,0 +1,71 @@
+{
+  "name": "ca-op-slim",
+  "version": "0.4.0",
+  "private": false,
+  "description": "CA-V7 精简版：只保留「按操作（op）块对 tool 输入输出做确定性摘要」的 DSH 插件（适配 dsh 0.1.7-rc.2 / 0.2.0-rc.2，代码双形态兼容；Windows 桌面端移植）",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./op-split": "./lib/op-split.js",
+    "./op-view": "./lib/op-view.js",
+    "./tool-digest": "./lib/tool-digest.js",
+    "./op-summarize": "./lib/op-summarize.js",
+    "./op-grouping": "./lib/op-grouping.js",
+    "./phase-boundary": "./lib/phase-boundary.js",
+    "./phase-refine": "./lib/phase-refine.js",
+    "./reality-refine": "./lib/reality-refine.js",
+    "./object-axis": "./lib/object-axis.js",
+    "./fct-build": "./lib/fct-build.js",
+    "./summary-layers": "./lib/summary-layers.js",
+    "./fold-batch": "./lib/fold-batch.js",
+    "./op-fold": "./lib/op-fold.js",
+    "./token-estimate": "./lib/token-estimate.js",
+    "./reason-clean": "./lib/reason-clean.js",
+    "./image-digest": "./lib/image-digest.js",
+    "./image-note": "./lib/image-note.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.4",
+    "@deepseek-ai/dsh-llm": ">=0.1.7-rc.2 <0.3.0",
+    "@deepseek-ai/dsh-session": ">=0.1.7-rc.2 <0.3.0",
+    "@deepseek-ai/dsh-session-projection": ">=0.1.7-rc.2 <0.3.0",
+    "@deepseek-ai/schemastery": "^3.18.4"
+  },
+  "dependencies": {
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "^4.0.4",
+    "@deepseek-ai/dsh-agent": "^0.1.7-rc.2",
+    "@deepseek-ai/dsh-llm": "^0.1.7-rc.2",
+    "@deepseek-ai/dsh-session": "^0.1.7-rc.2",
+    "@deepseek-ai/dsh-session-format-catalog": "^0.1.7-rc.2",
+    "@deepseek-ai/dsh-session-projection": "^0.1.7-rc.2",
+    "@deepseek-ai/dsh-token-meter": "^0.1.7-rc.2",
+    "@types/node": "^24.0.0",
+    "typescript": "^5.6.0",
+    "vitest": "^4.0.0"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "test": "vitest run",
+    "audit:savings": "node scripts/audit-savings.mjs",
+    "audit:cost": "node scripts/audit-cost.mjs",
+    "smoke": "node scripts/smoke-load.mjs",
+    "replay": "node scripts/replay-sessions.mjs",
+    "validate:group-pipeline": "node scripts/validate-group-pipeline.mjs",
+    "audit:reality-refine": "node scripts/audit-reality-refine.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

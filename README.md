@@ -101,6 +101,12 @@ pnpm install
 pnpm build
 ```
 
+## SLIM 0.4.0 (`slim/`)
+
+`slim/` packages the standalone **ca-op-slim 0.4.0** bundle: a deterministic, L1-only operation-block summarizer/folder for edge profiles — no local 4B, no network calls, and no L2/OV/reality features in its default config.
+
+It is versioned here but **cannot be installed from the repository root URL**: DSH reads `dsh.bundle.patch` from the package root, and GitHub installs cannot target the `slim/` subdirectory. See [`slim/README.md`](slim/README.md) for npm install status, configuration, edge limits and rollback.
+
 ## Configuration
 
 The plugin is mounted via `cordis.patch.yml` and configured through the DSH profile's plugin `config` section. Key options (defaults shown):

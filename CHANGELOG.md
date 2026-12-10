@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-10 — SLIM（`ca-op-slim`）0.4.0 并入 `slim/` 子目录
+
+- 新增 `slim/`：62 个 `lib/*.js` + `package.json`（0.4.0、`private: false`、`dsh.bundle.patch`）+ `cordis.patch.yml` + `README.md`。
+- bundle patch 只启用确定性 L1（`summaryMode: deterministic`、`foldWatermarkTokens: 8192`）；L2/OV/reality/本地 4B 与网络调用保持默认关闭。
+- 根 README 增加 `slim/` 指引；说明 GitHub 根包无法直接安装子目录，安装需等 npm 发布或后续独立成仓。
+- 分支 `slim-v0.4.0` 仅本地提交，未推送远端；npm 发布不在本次范围。
+
 ## 2026-08-25 — 开发线里程碑同步：三阶段接力架构 + 跨块回溯 traceback 上线 + M2 评估口径对齐
 
 > 公开代码快照仍为 **V0.99.0**（2026-08-18 首发）；以下为开发线（私有工作区，v7.x）进展同步，
