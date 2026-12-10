@@ -1,4 +1,4 @@
-# ca-op-slim 0.4.0 bundle patch — deterministic L1 only.
+# context-assembler-dsh-slim 0.4.0 bundle patch — deterministic L1 only.
 #
 # This row is intentionally minimal: no L2, no OV sync/recall, no reality
 # injection, and no local-4B/network calls. `summaryMode: deterministic`
@@ -6,7 +6,7 @@
 # feature keeps its package default (off).
 - insert:
     - id: ca-op-slim
-      name: 'ca-op-slim'
+      name: 'context-assembler-dsh-slim'
       config:
         enabled: true
         summaryEnabled: true

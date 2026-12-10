@@ -1,5 +1,5 @@
 {
-  "name": "ca-op-slim",
+  "name": "context-assembler-dsh-slim",
   "version": "0.4.0",
   "private": false,
   "description": "CA-V7 精简版：只保留「按操作（op）块对 tool 输入输出做确定性摘要」的 DSH 插件（适配 dsh 0.1.7-rc.2 / 0.2.0-rc.2，代码双形态兼容；Windows 桌面端移植）",

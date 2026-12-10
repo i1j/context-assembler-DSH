@@ -103,7 +103,7 @@ pnpm build
 
 ## SLIM 0.4.0 (`slim/`)
 
-`slim/` packages the standalone **ca-op-slim 0.4.0** bundle: a deterministic, L1-only operation-block summarizer/folder for edge profiles — no local 4B, no network calls, and no L2/OV/reality features in its default config.
+`slim/` packages the standalone **context-assembler-dsh-slim 0.4.0** bundle (plugin id `ca-op-slim`): a deterministic, L1-only operation-block summarizer/folder for edge profiles — no local 4B, no network calls, and no L2/OV/reality features in its default config.
 
 It is **not installable from the repository root URL** (DSH reads `dsh.bundle.patch` from the package root), but it IS installable from the subdirectory: `pnpm add "git+https://github.com/i1j/context-assembler-DSH.git#path:/slim"` (verified 2026-12-10 with pnpm 11.28.5). It is not on npm yet. See [`slim/README.md`](slim/README.md) for npm install status, configuration, edge limits and rollback.
 

@@ -1,24 +1,24 @@
-# ca-op-slim 0.4.0
+# context-assembler-dsh-slim 0.4.0（SLIM）
 
-`ca-op-slim`（SLIM）是 Context Assembler 的**精简端侧包**：只保留「按操作（op）块对工具输入/输出做确定性摘要，并在操作块闭合后折叠冗余工具往返」这一层（L1）。
+`context-assembler-dsh-slim`（简称 SLIM；插件 id 仍为 `ca-op-slim`）是 Context Assembler 的**精简端侧包**：只保留「按操作（op）块对工具输入/输出做确定性摘要，并在操作块闭合后折叠冗余工具往返」这一层（L1）。
 
 - **零本地 4B**：默认 `summaryMode: 'deterministic'`，摘要由纯代码生成，不调用 Ollama / embedding / 任何 HTTP 端点。
 - **零外部依赖**：运行期只依赖 `@deepseek-ai/schemastery`、`zod` 和宿主提供的 DSH 会话投影服务；无原生模块。
 - **bundle 化**：`package.json` 的 `dsh.bundle.patch` 指向本目录的 `cordis.patch.yml`，安装后按该 patch 插入插件行。
 
-本包位于 [context-assembler-DSH](https://github.com/i1j/context-assembler-DSH) 仓库的 `slim/` 子目录，版本线独立于仓库根的 `context-assembler-dsh`（0.99.x）。当前 `0.4.0` 已推送到 `main`（提交 `a6f107d`）并打附注 tag `ca-op-slim-0.4.0`；**npm 尚未发布**。
+本包位于 [context-assembler-DSH](https://github.com/i1j/context-assembler-DSH) 仓库的 `slim/` 子目录，版本线独立于仓库根的 `context-assembler-dsh`（0.99.x）。`0.4.0` 已在 npm 公开发布（2026-12-11），并同时推到仓库 `main` 与 `slim-v0.4.0`，附注 tag 为 `context-assembler-dsh-slim-0.4.0`。
 
 ## 安装
 
 ### npm（发布后）
 
 ```sh
-npm install ca-op-slim
+npm install context-assembler-dsh-slim
 ```
 
-然后在 DSH 的插件安装入口安装 `ca-op-slim`。安装器读取包内的 `dsh.bundle.patch`，把 `cordis.patch.yml` 里的 `ca-op-slim` 行插入 profile。
+然后在 DSH 的插件安装入口安装 `context-assembler-dsh-slim`。安装器读取包内的 `dsh.bundle.patch`，把 `cordis.patch.yml` 里的插件行（`id: ca-op-slim`）插入 profile。
 
-> 当前状态：`0.4.0` 尚未 `npm publish`，`npm install ca-op-slim` 暂时不可用；请先用下面的 GitHub 子目录方式。
+> 已发布：`context-assembler-dsh-slim@0.4.0`（2026-12-11，public）。npm 页面 https://www.npmjs.com/package/context-assembler-dsh-slim
 
 ### GitHub 子目录（已验证，2026-12-10）
 
@@ -28,12 +28,12 @@ npm install ca-op-slim
 pnpm add "git+https://github.com/i1j/context-assembler-DSH.git#path:/slim"
 ```
 
-实测（pnpm 11.28.5，Windows）：解析到仓库提交 + `path=/slim`，落地 `node_modules/ca-op-slim`，含 62 个 `lib/*.js`、`cordis.patch.yml`、`dsh.bundle.patch`，版本 0.4.0。
+实测（pnpm 11.28.5，Windows）：解析到仓库提交 + `path=/slim`，落地 `node_modules/context-assembler-dsh-slim`，含 62 个 `lib/*.js`、`cordis.patch.yml`、`dsh.bundle.patch`，版本 0.4.0。
 
 锁到已发布 tag：
 
 ```sh
-pnpm add "git+https://github.com/i1j/context-assembler-DSH.git#ca-op-slim-0.4.0&path:/slim"
+pnpm add "git+https://github.com/i1j/context-assembler-DSH.git#context-assembler-dsh-slim-0.4.0&path:/slim"
 ```
 
 实测同样解析到该 tag 指向的提交（`path: /slim`，版本 0.4.0）。
@@ -44,7 +44,7 @@ pnpm add "git+https://github.com/i1j/context-assembler-DSH.git#ca-op-slim-0.4.0&
 
 ### 本地开发挂载
 
-把本目录放入 profile 能解析的 `node_modules/ca-op-slim`，或在开发 profile 的 patch 中直接写 `lib/index.js` 的路径。该方式只用于开发调试，不是发布安装路径。
+把本目录放入 profile 能解析的 `node_modules/context-assembler-dsh-slim`，或在开发 profile 的 patch 中直接写 `lib/index.js` 的路径。该方式只用于开发调试，不是发布安装路径。
 
 ## 配置
 
@@ -78,7 +78,7 @@ pnpm add "git+https://github.com/i1j/context-assembler-DSH.git#ca-op-slim-0.4.0&
 
 ## 回退
 
-1. 从 profile 的 patch 中删除 `id: ca-op-slim` 的 insert 行（或卸载 `ca-op-slim` 包）。
+1. 从 profile 的 patch 中删除 `id: ca-op-slim` 的 insert 行（或卸载 `context-assembler-dsh-slim` 包）。
 2. 重启 DSH；插件不再加载，后续会话不再产生新的折叠。
 3. 若曾显式开启 `operationSummaryPersistEnabled` / `turnDbPath` / reality 等落库键，另行删除对应 `ca_topics.db`；默认配置不写外部数据库。
 4. 仓库级回退：删除 `slim/`，撤销根 `README.md` 与 `CHANGELOG.md` 的对应条目；或 `git reset --hard origin/main`（远端未受影响）。

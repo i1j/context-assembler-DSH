@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-11 — `context-assembler-dsh-slim@0.4.0` 发布到 npm
+
+- 首次公开发布 `context-assembler-dsh-slim@0.4.0`（registry.npmjs.org，public，65 个文件 / 422.9 KB，shasum `c82ba38ddc2829254f2b7ef95b97aa86039a8117`）。
+- 仓库侧：`main` 与 `slim-v0.4.0` 指向同一提交，附注 tag `context-assembler-dsh-slim-0.4.0`。
+- 发布凭据使用一次性 granular token（2FA bypass），未写入仓库或 CI secret。
+
+## 2026-12-10 — SLIM 包更名 `context-assembler-dsh-slim`（0.4.0）
+
+- npm 包名由 `ca-op-slim` 改为 `context-assembler-dsh-slim`，避免与仓库根包 `context-assembler-dsh` 的版本线混淆；插件 id 仍是 `ca-op-slim`，`cordis.patch.yml` 的 `name` 已同步为新包名。
+- 已知问题（0.4.1 待修）：`lib/index.js` 的 `realityDbPath` 默认值与 `lib/alarm-watch.js` 的 `repo` 默认参数仍写死 `/home/i1j/dsh-workspace/ca-v7/...`。对应功能默认关闭，不影响默认行为，但公开包内不应出现家目录用户路径；计划改为 `os.homedir()` 拼接，并补一次实测。
+
 ## 2026-12-10 — SLIM（`ca-op-slim`）0.4.0 并入 `slim/` 子目录
 
 - 新增 `slim/`：62 个 `lib/*.js` + `package.json`（0.4.0、`private: false`、`dsh.bundle.patch`）+ `cordis.patch.yml` + `README.md`。
