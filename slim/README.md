@@ -18,23 +18,23 @@ npm install ca-op-slim
 
 然后在 DSH 的插件安装入口安装 `ca-op-slim`。安装器读取包内的 `dsh.bundle.patch`，把 `cordis.patch.yml` 里的 `ca-op-slim` 行插入 profile。
 
-> 当前状态：`0.4.0` 尚未 `npm publish`；下面的安装方式在发布前都不可直接用。
+> 当前状态：`0.4.0` 尚未 `npm publish`，`npm install ca-op-slim` 暂时不可用；请先用下面的 GitHub 子目录方式。
 
-### GitHub 仓库（暂不支持子目录）
+### GitHub 子目录（已验证，2026-12-10）
 
-仓库地址是 `https://github.com/i1j/context-assembler-DSH.git`，但 **`slim/` 是子目录**：
+仓库是 `https://github.com/i1j/context-assembler-DSH.git`，`slim/` 是子目录，用 pnpm 的 `path:` 片段安装：
 
 ```sh
-# 只会安装仓库根包 context-assembler-dsh，不会安装 slim/
-pnpm add github:i1j/context-assembler-DSH
+pnpm add "git+https://github.com/i1j/context-assembler-DSH.git#path:/slim"
 ```
 
-DSH 安装器按包根读取 `dsh.bundle.patch`，无法从 GitHub 仓库 URL 直接定位 `slim/`。要装 SLIM，当前只有两条路：
+实测（pnpm 11.28.5，Windows）：解析到提交 `0731362` + `path=/slim`，落地 `node_modules/ca-op-slim`，含 62 个 `lib/*.js`、`cordis.patch.yml`、`dsh.bundle.patch`，版本 0.4.0。
 
-1. 把 `slim/` 发布成独立 npm 包（推荐，后续动作）；
-2. 或把 `slim/` 拆成独立 git 仓库后再按 GitHub 源安装。
+限定到 tag 可写成 `#0731362&path:/slim` 或 `ca-op-slim-0.4.0` 对应的提交号。
 
-本次不实施以上任一路径。
+> 直接 `pnpm add github:i1j/context-assembler-DSH` 只会装仓库根包 `context-assembler-dsh`，不会装 `slim/`。
+> 在该方式下 peerDependencies 由宿主提供；在空目录里试装时 pnpm 会自动补 peer（实测补了 18 个包），
+> DSH profile 默认 `autoInstallPeers: false`，不受影响。
 
 ### 本地开发挂载
 
