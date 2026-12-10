@@ -6,7 +6,7 @@
 - **零外部依赖**：运行期只依赖 `@deepseek-ai/schemastery`、`zod` 和宿主提供的 DSH 会话投影服务；无原生模块。
 - **bundle 化**：`package.json` 的 `dsh.bundle.patch` 指向本目录的 `cordis.patch.yml`，安装后按该 patch 插入插件行。
 
-本包位于 [context-assembler-DSH](https://github.com/i1j/context-assembler-DSH) 仓库的 `slim/` 子目录，版本线独立于仓库根的 `context-assembler-dsh`（0.99.x）。当前 `0.4.0` 只做本地仓库提交，**尚未发布 npm、尚未推送远端**。
+本包位于 [context-assembler-DSH](https://github.com/i1j/context-assembler-DSH) 仓库的 `slim/` 子目录，版本线独立于仓库根的 `context-assembler-dsh`（0.99.x）。当前 `0.4.0` 已推送到 `main`（提交 `a6f107d`）并打附注 tag `ca-op-slim-0.4.0`；**npm 尚未发布**。
 
 ## 安装
 
