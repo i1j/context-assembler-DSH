@@ -8,7 +8,10 @@
 - **去掉公开包内的家目录路径**：`realityDbPath` 默认值改为 `./ca_cache/ca_topics.db`（与根包一致），`alarm-watch.js` 的 `repo` 默认值改为 `process.cwd()`。
 - **包元数据**：补 `publishConfig`（固定 npmjs registry + public）、`repository.directory: slim`、`homepage`、`bugs`、`keywords`、`author`；`files` 随 `LICENSE` 一并入包；`npm test` 改为 `vitest run --passWithNoTests`（slim 侧本无单测，避免假红）。
 - 发布前门禁实测：`check-modules` ok（64 模块 / 159 条相对导入）、`tsc --noEmit` 通过、`smoke` 17/17 通过。
-- npm 侧：`0.4.0` 打 `deprecated` 标记，`latest` 指向 `0.4.1`。
+- 已发布 `context-assembler-dsh-slim@0.4.1`（registry.npmjs.org，public，68 个文件 / 430.1 kB / 解包 1.29 MB，shasum `20ce9711df708a33a1b4cfcdb9e5e9ba52134d70`），`latest` 已指向 0.4.1；发布后按真实 tarball 复跑 `check-modules` 仍 ok。
+- 仓库侧：`main` 与 `slim-v0.4.1` 指向同一提交，附注 tag `context-assembler-dsh-slim-0.4.1`。
+- npm 侧：`0.4.0` 已打 `deprecated` 标记，提示升级 0.4.1。
+- 发布机制备忘：首次 PUT 返回 202「being processed」，版本约数分钟后才在 packument 可见；该窗口内重试会得到 `E409 Cannot publish over previously staged version`，属异步处理而非需要人工审批。
 
 ## 2026-12-11 — `context-assembler-dsh-slim@0.4.0` 发布到 npm
 
