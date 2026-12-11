@@ -476,7 +476,7 @@ export const Config = z.object({
    *  之后任何轮（含话题切换）都不再注入。 */
   realityStartupEnabled: z.boolean().default(false),
   /** CA 库路径（realities 表；只读）。缺库/缺表/缺列 → 召回停用（fail-open，不抛错击穿 pre-step）。 */
-  realityDbPath: z.string().default('/home/i1j/dsh-workspace/ca-v7/ca_cache/ca_topics.db'),
+  realityDbPath: z.string().default('./ca_cache/ca_topics.db'),
   /** profile 作用域；默认 ['dsh'] 只召回 DSH 自有工作线（hermes:* 参考数据需显式加进来）。 */
   realityProfiles: z.array(z.string()).default(['dsh']),
   /** 注入 reality 条数（4B 拣选 top-k）。 */
@@ -2546,7 +2546,12 @@ export function apply(ctx, config) {
   // 1) 投影注册（host-only 单元；同键同 stateVersion 可被多实例复用——注意 opMaxSize 取
   //    **首个注册者**的配置，多 preset 若需不同 K 应改用独立投影键）
   try {
-    ctx.sessionProjections.register(createOpsProjection({ maxOpSize: config?.opMaxSize, maxOpResultChars: config?.opMaxResultChars }));
+    const registration = ctx.sessionProjections.register(createOpsProjection({ maxOpSize: config?.opMaxSize, maxOpResultChars: config?.opMaxResultChars }));
+    // DSH 0.2.3 起 register() 返回 Promise<ProjectionHandle>：同步 throw 由下面的 catch 接，
+    // 拒绝态必须自己吞掉——否则 unhandledRejection 会把宿主带崩，违背本插件「不打断宿主」的口径。
+    if (registration && typeof registration.catch === 'function') {
+      registration.catch((error) => log.warn('ca-op-slim 投影注册失败（整体停用，fail-open）：' + msgOf(error)));
+    }
   } catch (error) {
     log.warn('ca-op-slim 投影注册失败（整体停用，fail-open）：' + msgOf(error));
     return;

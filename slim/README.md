@@ -1,4 +1,4 @@
-# context-assembler-dsh-slim 0.4.0（SLIM）
+# context-assembler-dsh-slim 0.4.1（SLIM）
 
 `context-assembler-dsh-slim`（简称 SLIM；插件 id 仍为 `ca-op-slim`）是 Context Assembler 的**精简端侧包**：只保留「按操作（op）块对工具输入/输出做确定性摘要，并在操作块闭合后折叠冗余工具往返」这一层（L1）。
 
@@ -6,11 +6,13 @@
 - **零外部依赖**：运行期只依赖 `@deepseek-ai/schemastery`、`zod` 和宿主提供的 DSH 会话投影服务；无原生模块。
 - **bundle 化**：`package.json` 的 `dsh.bundle.patch` 指向本目录的 `cordis.patch.yml`，安装后按该 patch 插入插件行。
 
-本包位于 [context-assembler-DSH](https://github.com/i1j/context-assembler-DSH) 仓库的 `slim/` 子目录，版本线独立于仓库根的 `context-assembler-dsh`（0.99.x）。`0.4.0` 已在 npm 公开发布（2026-12-11），并同时推到仓库 `main` 与 `slim-v0.4.0`，附注 tag 为 `context-assembler-dsh-slim-0.4.0`。
+本包位于 [context-assembler-DSH](https://github.com/i1j/context-assembler-DSH) 仓库的 `slim/` 子目录，版本线独立于仓库根的 `context-assembler-dsh`（0.99.x）。`0.4.1` 已在 npm 公开发布（2026-12-11），并同时推到仓库 `main` 与 `slim-v0.4.1`，附注 tag 为 `context-assembler-dsh-slim-0.4.1`。
+
+> **0.4.0 已废弃（deprecated）**：该版本漏发了 `lib/reality-gates.js` 与 `lib/reality-metrics.js`，且 `object-axis.js` / `reality-refine.js` / `reality-refine-run.js` 里写着越界的 `../../lib/*.js` 相对导入，装进 profile 后插件加载即 `ERR_MODULE_NOT_FOUND`。请直接用 `0.4.1`。
 
 ## 安装
 
-### npm（发布后）
+### npm
 
 ```sh
 npm install context-assembler-dsh-slim
@@ -18,7 +20,7 @@ npm install context-assembler-dsh-slim
 
 然后在 DSH 的插件安装入口安装 `context-assembler-dsh-slim`。安装器读取包内的 `dsh.bundle.patch`，把 `cordis.patch.yml` 里的插件行（`id: ca-op-slim`）插入 profile。
 
-> 已发布：`context-assembler-dsh-slim@0.4.0`（2026-12-11，public）。npm 页面 https://www.npmjs.com/package/context-assembler-dsh-slim
+> 已发布：`context-assembler-dsh-slim@0.4.1`（2026-12-11，public）。npm 页面 https://www.npmjs.com/package/context-assembler-dsh-slim
 
 ### GitHub 子目录（已验证，2026-12-10）
 
@@ -28,15 +30,15 @@ npm install context-assembler-dsh-slim
 pnpm add "git+https://github.com/i1j/context-assembler-DSH.git#path:/slim"
 ```
 
-实测（pnpm 11.28.5，Windows）：解析到仓库提交 + `path=/slim`，落地 `node_modules/context-assembler-dsh-slim`，含 62 个 `lib/*.js`、`cordis.patch.yml`、`dsh.bundle.patch`，版本 0.4.0。
+实测（pnpm 11.28.5，Windows）：解析到仓库提交 + `path=/slim`，落地 `node_modules/context-assembler-dsh-slim`，含 64 个 `lib/*.js`、`cordis.patch.yml`、`dsh.bundle.patch`，版本 0.4.1。
 
 锁到已发布 tag：
 
 ```sh
-pnpm add "git+https://github.com/i1j/context-assembler-DSH.git#context-assembler-dsh-slim-0.4.0&path:/slim"
+pnpm add "git+https://github.com/i1j/context-assembler-DSH.git#context-assembler-dsh-slim-0.4.1&path:/slim"
 ```
 
-实测同样解析到该 tag 指向的提交（`path: /slim`，版本 0.4.0）。
+实测同样解析到该 tag 指向的提交（`path: /slim`，版本 0.4.1）。
 
 > 直接 `pnpm add github:i1j/context-assembler-DSH` 只会装仓库根包 `context-assembler-dsh`，不会装 `slim/`。
 > 在该方式下 peerDependencies 由宿主提供；在空目录里试装时 pnpm 会自动补 peer（实测补了 18 个包），

@@ -70,6 +70,9 @@ async function main() {
     summaryTimeoutMs: 20000,
     foldEnabled: true,
     foldDryRun: false, // 冒烟要验证落地形态
+    // 冒烟验的是「折叠链路能落地」，不是折叠的经济性：夹具只有 1 个闭合块，
+    // 默认 foldMinSavingTokens=64 会把 saving=61 的它判 below-threshold 跳过。
+    foldMinSavingTokens: 0,
     foldOnlyPastTurns: true,
     ...(realLlm ? {} : { summaryFetch: fakeFetch }),
   };

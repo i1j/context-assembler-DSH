@@ -1,6 +1,6 @@
 {
   "name": "context-assembler-dsh-slim",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "private": false,
   "description": "CA-V7 精简版：只保留「按操作（op）块对 tool 输入输出做确定性摘要」的 DSH 插件（适配 dsh 0.1.7-rc.2 / 0.2.0-rc.2，代码双形态兼容；Windows 桌面端移植）",
   "type": "module",
@@ -15,6 +15,8 @@
     "./phase-boundary": "./lib/phase-boundary.js",
     "./phase-refine": "./lib/phase-refine.js",
     "./reality-refine": "./lib/reality-refine.js",
+    "./reality-gates": "./lib/reality-gates.js",
+    "./reality-metrics": "./lib/reality-metrics.js",
     "./object-axis": "./lib/object-axis.js",
     "./fct-build": "./lib/fct-build.js",
     "./summary-layers": "./lib/summary-layers.js",
@@ -31,6 +33,31 @@
     "cordis.patch.yml"
   ],
   "license": "MIT",
+  "author": "i1j",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/i1j/context-assembler-DSH.git",
+    "directory": "slim"
+  },
+  "homepage": "https://github.com/i1j/context-assembler-DSH/tree/main/slim",
+  "bugs": {
+    "url": "https://github.com/i1j/context-assembler-DSH/issues"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "context-assembly",
+    "tool-summary",
+    "deterministic",
+    "edge",
+    "context-compression",
+    "L1",
+    "操作块摘要"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
   "peerDependencies": {
     "@deepseek-ai/cordis": "^4.0.4",
     "@deepseek-ai/dsh-llm": ">=0.1.7-rc.2 <0.3.0",
@@ -55,13 +82,15 @@
   },
   "scripts": {
     "build": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "vitest run --passWithNoTests",
     "audit:savings": "node scripts/audit-savings.mjs",
     "audit:cost": "node scripts/audit-cost.mjs",
     "smoke": "node scripts/smoke-load.mjs",
     "replay": "node scripts/replay-sessions.mjs",
     "validate:group-pipeline": "node scripts/validate-group-pipeline.mjs",
-    "audit:reality-refine": "node scripts/audit-reality-refine.mjs"
+    "audit:reality-refine": "node scripts/audit-reality-refine.mjs",
+    "check:modules": "node scripts/check-modules.mjs",
+    "prepublishOnly": "node scripts/check-modules.mjs"
   },
   "dsh": {
     "bundle": {

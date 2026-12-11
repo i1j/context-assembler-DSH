@@ -9,7 +9,7 @@
  * 与 lib/phase-refine.js 的分工：本模块只产出**参照边界**；2×2 / P_D / P_FA / MCC / 互信息
  * 仍由 phase-refine.js 的 baselinesFor/detectionMetrics 计算，runner 负责组合。
  */
-import { extractLexicalAnchors } from '../../lib/reality-gates.js';
+import { extractLexicalAnchors } from './reality-gates.js';
 import { lenientJson, normalizeBoundaries } from './phase-refine.js';
 
 export const OBJECT_AXIS_VERSION = '1';

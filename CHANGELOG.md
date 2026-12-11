@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-11 — `context-assembler-dsh-slim@0.4.1` 修复发布
+
+- **修复 0.4.0 装载即失败**：补齐漏发的 `lib/reality-gates.js`、`lib/reality-metrics.js`，并把 `object-axis.js` / `reality-refine.js` / `reality-refine-run.js` 里越界的 `../../lib/*.js` 相对导入改回同目录 `./*`。0.4.0 沿 `lib/index.js → reality-refine.js` 即可达该越界导入，DSH 加载插件时直接 `ERR_MODULE_NOT_FOUND`。
+- **新增发布门禁** `scripts/check-modules.mjs`：静态校验每条相对 specifier 落在包内真实文件，再逐模块真 `import` 一次；挂在 `prepublishOnly`，模块图不自洽就发不出去。
+- **适配 DSH 0.2.3+**：`ctx.sessionProjections.register()` 返回 `Promise<ProjectionHandle>`，拒绝态自行吞掉并 warn（fail-open），避免 unhandledRejection 带崩宿主。
+- **去掉公开包内的家目录路径**：`realityDbPath` 默认值改为 `./ca_cache/ca_topics.db`（与根包一致），`alarm-watch.js` 的 `repo` 默认值改为 `process.cwd()`。
+- **包元数据**：补 `publishConfig`（固定 npmjs registry + public）、`repository.directory: slim`、`homepage`、`bugs`、`keywords`、`author`；`files` 随 `LICENSE` 一并入包；`npm test` 改为 `vitest run --passWithNoTests`（slim 侧本无单测，避免假红）。
+- 发布前门禁实测：`check-modules` ok（64 模块 / 159 条相对导入）、`tsc --noEmit` 通过、`smoke` 17/17 通过。
+- npm 侧：`0.4.0` 打 `deprecated` 标记，`latest` 指向 `0.4.1`。
+
 ## 2026-12-11 — `context-assembler-dsh-slim@0.4.0` 发布到 npm
 
 - 首次公开发布 `context-assembler-dsh-slim@0.4.0`（registry.npmjs.org，public，65 个文件 / 422.9 KB，shasum `c82ba38ddc2829254f2b7ef95b97aa86039a8117`）。
@@ -9,7 +19,7 @@
 ## 2026-12-10 — SLIM 包更名 `context-assembler-dsh-slim`（0.4.0）
 
 - npm 包名由 `ca-op-slim` 改为 `context-assembler-dsh-slim`，避免与仓库根包 `context-assembler-dsh` 的版本线混淆；插件 id 仍是 `ca-op-slim`，`cordis.patch.yml` 的 `name` 已同步为新包名。
-- 已知问题（0.4.1 待修）：`lib/index.js` 的 `realityDbPath` 默认值与 `lib/alarm-watch.js` 的 `repo` 默认参数仍写死 `/home/i1j/dsh-workspace/ca-v7/...`。对应功能默认关闭，不影响默认行为，但公开包内不应出现家目录用户路径；计划改为 `os.homedir()` 拼接，并补一次实测。
+- 已知问题（**0.4.1 已修**）：`lib/index.js` 的 `realityDbPath` 默认值与 `lib/alarm-watch.js` 的 `repo` 默认参数曾写死 `/home/i1j/dsh-workspace/ca-v7/...`。公开包内不应出现家目录用户路径；0.4.1 改为 `./ca_cache/ca_topics.db` 与 `process.cwd()`。
 
 ## 2026-12-10 — SLIM（`ca-op-slim`）0.4.0 并入 `slim/` 子目录
 

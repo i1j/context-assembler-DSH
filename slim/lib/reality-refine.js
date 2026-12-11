@@ -14,7 +14,7 @@
  * MCC / 互信息仍在 phase-refine.js，由 runner 组合（见 scripts/audit-reality-refine.mjs）。
  */
 import { extractLexicalAnchors, guardMergeConsolidation, throttleAppend,
-  truncateByAnchorPriority, enforceSectionLimits, REALITY_SECTION_LIMITS } from '../../lib/reality-gates.js';
+  truncateByAnchorPriority, enforceSectionLimits, REALITY_SECTION_LIMITS } from './reality-gates.js';
 import { lenientJson, normalizeBoundaries } from './phase-refine.js';
 
 export const REALITY_REFINE_VERSION = '1';

@@ -953,7 +953,7 @@ export function auditRowsForSession(rows, ops, meta) {
 export function profileOfProject(project, opts = {}) {
   const s = String(project ?? '');
   // DSH 目录名把 cwd 的 '/' 转成 '-'（前导 '/' 变 '--'、尾部补 '--'）：
-  //   /home/i1j/.hermes-profiles/tester/plugins/ca_assembler
+  //   ~/.hermes-profiles/tester/plugins/ca_assembler
   //   → --home-i1j-.hermes-profiles-tester-plugins-ca_assembler--
   // D4 修复：**不截断**在第一个 '-'（否则 `tester-a` / `tester-b` 会被并成 `hermes:tester` 一列）。
   const m = s.match(/\.hermes-profiles-(.+?)(?:--)?$/);

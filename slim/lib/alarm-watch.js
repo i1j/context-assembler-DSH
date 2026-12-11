@@ -83,7 +83,7 @@ export function selectDispatches({ entries, state, nowSec, opts } = {}) {
  *   nowIso?:string, repo?:string}} [a]
  * @returns {string}
  */
-export function buildPrompt({ entry, report, nowIso, repo = '/home/i1j/dsh-workspace/ca-v7' } = {}) {
+export function buildPrompt({ entry, report, nowIso, repo = process.cwd() } = {}) {
   const e = entry ?? {};
   const hot = (Array.isArray(report?.hotspots) ? report.hotspots : [])
     .filter((h) => (Array.isArray(h?.codes) ? h.codes : []).includes(String(e.code)))

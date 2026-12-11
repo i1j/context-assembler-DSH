@@ -11,7 +11,7 @@
  * 纯函数（select / prompt / parse / apply / zombie）与 DB 编排分开，便于单测。
  */
 import { guardRealityUpdate } from './reality-refine.js';
-import { anchorCoverageOf } from '../../lib/reality-metrics.js';
+import { anchorCoverageOf } from './reality-metrics.js';
 
 export const REALITY_REFINE_VERSION = '1';
 export const REFINE_SECTIONS = ['current_state', 'key_facts', 'goals', 'context'];
